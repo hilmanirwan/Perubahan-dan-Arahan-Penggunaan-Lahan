@@ -1,0 +1,79 @@
+BALIKPAPAN | LAND USE CHANGE AND SPATIAL PLAN ASSESSMENT
+2014 and 2022 | QGIS, ArcGIS and a spreadsheet
+
+Purpose
+Locate changes, measure the area of each transition and assess 2022 land use
+against the spatial plan. Analyze facilities separately to understand how
+districts differ in access to services.
+
+Inputs
+- Landsat imagery and matching MTL metadata for both years, plus a common
+  city boundary.
+- Balikpapan's 2012–2032 spatial plan (RTRW) and land use designations.
+- Village potential statistics (Podes) on facilities, population and distance.
+
+1. Prepare the images
+Record each acquisition date, sensor and processing level. For Level 1 data,
+select the matching bands and MTL file in the QGIS Semi-Automatic Classification
+Plugin. The study used DOS1 atmospheric correction and pansharpening. Avoid
+repeating DOS1 on imagery already corrected to surface reflectance.
+
+2. Align the grids
+Combine bands 4, 3 and 2 for a natural color view. Check the source coordinate
+system, then project to WGS 84 / UTM zone 50S (EPSG 32750). Match cell size,
+grid origin and extent. Set one image as the Snap Raster and clip both to the
+same boundary. Check roads and coastlines for misalignment.
+
+3. Train the classifier
+Use the same five final classes for both years. Define non-agricultural land,
+agriculture, bare land, built-up land and water before selecting samples.
+The training examples in the report differ from the final map legend. If you
+use subclasses, document how each maps to a final class.
+
+In ArcMap, draw representative training polygons at several sites per class.
+Merge samples by class and run Interactive Supervised Classification separately
+for each year. Reserve independent checkpoints and record common classification
+errors against reference data.
+
+4. Measure changes
+Use Raster to Polygon without simplification. Name the two class fields K2014
+and K2022. Run Intersect and use Calculate Geometry to measure each piece in
+hectares. Build a pivot table with K2014 as rows, K2022 as columns and summed
+area as values.
+
+Worked example
+A 24,000 m² agricultural parcel that became built-up contributes 2.4 ha to the
+agriculture row and built-up column. Diagonal cells represent unchanged land.
+The sum of all cells should approximate the area with valid data in both years.
+
+5. Assess the spatial plan
+Match the 2022 classes to permitted uses in the plan. Intersect the 2022 layer
+with the plan. Mark each pair as consistent, different or requiring review.
+Sum areas by category. Different labels alone do not establish a conflict.
+
+6. Calculate a district scalogram
+For each year, use one row per district and one column per indicator.
+- Facility capacity = 1,000 x facility count / population.
+- Accessibility = 1 / distance. Investigate zero distances and missing values.
+- Multiply capacity by the indicator weight. Document all weights. A weight
+  of 1 for all facilities is suitable for practice but may change the results.
+- Subtract each column's minimum from each value and divide by the column's
+  standard deviation. Exclude constant columns to avoid division by zero.
+- Sum standardized indicators by district to get the development index (IPD).
+
+Calculate the mean and standard deviation of district scores for the same year.
+Tier I exceeds the mean plus one standard deviation. Tier II covers remaining
+scores at or above the mean. Tier III falls below the mean.
+
+7. Prepare recommendations
+Compare transition sites with plan differences and district tiers. For each
+priority site, list the previous use, current use, planned use and checks
+needed in the field.
+
+Outputs
+Save both maps, the transition matrix in hectares, the plan comparison, the
+district index table and recommendations. Compare with the maps in assets.
+
+Source
+Muhammad Hilman Irwansyah, final project, Politeknik Pertanian Negeri Samarinda,
+2022, Chapters III–IV. The worked example and quality checks are for practice.

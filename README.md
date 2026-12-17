@@ -1,28 +1,32 @@
-# Perubahan dan arahan penggunaan lahan di Balikpapan
+# Land use change and spatial planning in Balikpapan
 
-**Kalimantan Timur · 2014 dan 2022**  
-Tugas akhir 2022 · Politeknik Pertanian Negeri Samarinda · Analis GIS
+**East Kalimantan, Indonesia · 2014 and 2022**
 
-Bagaimana penggunaan lahan di Balikpapan berubah dalam delapan tahun? Saya membandingkan citra Landsat dari dua tahun pengamatan, lalu menilai kesesuaian penggunaan lahan tahun 2022 dengan Rencana Tata Ruang Wilayah (RTRW).
+For my 2022 final project at Politeknik Pertanian Negeri Samarinda, I used **QGIS and ArcGIS** to answer two questions. Where did land use change between 2014 and 2022? How closely did land use in 2022 match the city's spatial plan (RTRW)?
 
-## Hasil utama
+## Key findings
 
-Saya mengidentifikasi **16 pola perubahan utama**. Hasil tumpang susun peta menunjukkan **20.712,02 ha** penggunaan lahan tahun 2022 berbeda dari peruntukan ruang dalam RTRW. Angka ini mengukur perbedaan terhadap rencana ruang, sedangkan peta perubahan membandingkan dua tahun pengamatan.
+I identified **16 major land use transitions** between the two observations. A separate comparison with the spatial plan found **20,712.02 ha** where observed land use in 2022 differed from the planned designation. That figure measures deviations from the plan, regardless of whether the land changed use after 2014.
 
-[![Peta penggunaan lahan Balikpapan tahun 2014 dan 2022](assets/penggunaan.jpg)](assets/penggunaan.jpg)
+[![Land use in Balikpapan in 2014 and 2022](assets/penggunaan.jpg)](assets/penggunaan.jpg)
 
-## Alur metode pengerjaan
+**Map key** · The five classes are non-agricultural land (*non pertanian*), agriculture (*pertanian*), bare land (*lahan terbuka*), built-up land (*lahan terbangun*) and water (*badan air*). In the transition legends, *ke* means “to.”
 
-[Baca panduan langkah demi langkah (.txt)](Metode-Balikpapan.txt)
+## Methods
 
-1. Saya mengoreksi citra Landsat dengan metode *Dark Object Subtraction* (DOS), lalu menerapkan klasifikasi terbimbing.
-2. Saya membandingkan lima kelas penggunaan lahan di kedua tahun pengamatan, yaitu nonpertanian, pertanian, lahan terbuka, lahan terbangun, dan badan air.
-3. Saya menumpangsusunkan hasil klasifikasi 2022 dengan pola ruang RTRW untuk menemukan lokasi yang perlu ditinjau dalam penyusunan arahan penggunaan lahan.
-4. Saya menggunakan analisis skalogram untuk membandingkan tingkat perkembangan wilayah antar kecamatan. Balikpapan Kota dan Balikpapan Utara cenderung menempati hierarki lebih tinggi.
+[Read the step-by-step GIS and scalogram guide](Methods-Balikpapan.txt)
 
-| Perubahan antartahun | Kesesuaian dengan RTRW pada 2022 |
+1. I applied dark object subtraction to Landsat imagery and used supervised classification to map the five land use classes.
+2. I compared the two maps to identify transitions and calculate the area of each transition.
+3. I overlaid the 2022 map on the 2012–2032 spatial plan to identify areas for review.
+4. I used a scalogram to compare facilities and accessibility across districts. Balikpapan Kota and Balikpapan Utara tended to rank higher than the other districts.
+
+## Maps
+
+Open either map to inspect individual transitions and their locations.
+
+| Land use transitions, 2014–2022 | Differences from the spatial plan, 2022 |
 |---|---|
-| [![Pola perubahan lahan](assets/perubahan.jpg)](assets/perubahan.jpg) | [![Perbedaan terhadap alokasi ruang](assets/rtrw.jpg)](assets/rtrw.jpg) |
+| [![Locations of land use transitions](assets/perubahan.jpg)](assets/perubahan.jpg) | [![Observed land use compared with planned designations](assets/rtrw.jpg)](assets/rtrw.jpg) |
 
-**Perangkat** · ArcGIS dan QGIS  
-**Bahan analisis** · Citra Landsat, pola ruang RTRW Kota Balikpapan, dan statistik wilayah Kota Balikpapan
+**Sources** · Landsat imagery, city boundaries, Balikpapan's spatial plan and village potential statistics (Podes).
